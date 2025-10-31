@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FocusSpark — Tiny Habit Pomodoro</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#7c5cff;
+      --accent-2:#2dd4bf;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#071024);color:#e6eef8}
+    .wrap{
+      max-width:880px;margin:40px auto;padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;box-shadow:0 10px 30px rgba(2,6,23,0.7);
+      display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start;
+    }
+    header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+    h1{font-size:18px;margin:0;letter-spacing:0.2px}
+    .muted{color:var(--muted);font-size:13px}
+    .panel{
+      background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));
+      padding:18px;border-radius:12px;backdrop-filter: blur(6px);
+    }
+
+    /* left column (tasks) */
+    .tasks{display:flex;flex-direction:column;gap:12px}
+    form.add{display:flex;gap:8px}
+    input.add-input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;font-size:14px}
+    button.btn{padding:10px 12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;font-weight:600;cursor:pointer}
+    ul.task-list{list-style:none;padding:0;margin:6px 0;display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+    li.task{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:var(--glass);font-size:14px}
+    li.task .title{flex:1;margin-right:8px}
+    li.task.done{opacity:0.6;text-decoration:line-through}
+
+    /* right column (timer) */
+    .timer-wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+    .ring{width:220px;height:220px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(rgba(124,92,255,0.22) 0deg, transparent 0deg);}
+    .time-large{font-size:34px;font-weight:700}
+    .controls{display:flex;gap:10px}
+    .small-row{display:flex;gap:8px;align-items:center}
+    .settings{display:flex;gap:8px;flex-wrap:wrap}
+    .pill{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:13px}
+    footer{grid-column:1/-1;text-align:center;margin-top:8px;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>FocusSpark</h1>
+        <div class="muted">Tiny habit tracker + Pomodoro</div>
+      </div>
+      <div class="muted">Local only • No account needed</div>
+    </header>
+
+    <aside class="panel">
+      <h3 style="margin:0 0 8px 0">Tasks</h3>
+      <form class="add" id="taskForm" onsubmit="return false;">
+        <input class="add-input" id="taskInput" placeholder="Add a quick task or habit (press enter)"/>
+        <button class="btn" id="addBtn" type="button">Add</button>
+      </form>
+      <ul class="task-list" id="taskList">
+        <!-- tasks appear here -->
+      </ul>
+
+      <div style="margin-top:12px" class="muted">Select a task to focus — then start the timer on the right.</div>
+    </aside>
+
+    <main class="panel timer-wrap">
+      <div style="text-align:center">
+        <div class="muted">Current focus</div>
+        <div id="currentTask" class="pill" style="margin-top:6px">No task selected</div>
+      </div>
+
+      <div id="ring" class="ring" aria-hidden="true">
+        <div style="text-align:center">
+          <div id="timeDisplay" class="time-large">25:00</div>
+          <div class="muted" style="font-size:13px;margin-top:6px" id="modeLabel">Work</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="startBtn">Start</button>
+        <button class="btn" id="pauseBtn" style="background:transparent;border:1px solid rgba(255,255,255,0.06)">Pause</button>
+        <button class="btn" id="resetBtn" style="background:transparent;border:1px solid rgba(255,255,255,0.06)">Reset</button>
+      </div>
+
+      <div class="small-row" style="width:100%;justify-content:space-between">
+        <div class="settings">
+          <div class="pill">Work: <span id="workMins">25</span>m</div>
+          <div class="pill">Break: <span id="breakMins">5</span>m</div>
+        </div>
+        <div class="muted" id="cyclesInfo">Cycles: 0</div>
+      </div>
+    </main>
+
+    <footer>Made with focus ✦ Save data is stored in your browser.</footer>
+  </div>
+
+  <!-- script will be added in later commits -->
+</body>
+</html>
